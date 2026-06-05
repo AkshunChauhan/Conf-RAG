@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConfRAG — Shared Access</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="shared-layout">
+    <div class="shared-header">
+      <h1>ConfRAG</h1>
+      <p>Meeting Notes Intelligence — Shared Access</p>
+      <div class="shared-badge" id="shared-badge">Read-only access</div>
+    </div>
+    <div class="shared-chat">
+      <div class="chat-container" style="max-width:100%;height:calc(100vh - 200px)">
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-welcome" id="chat-welcome">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <h3>Shared Notes Access</h3>
+            <p>You have read-only access to query this collection of meeting and conference notes. Ask any question below.</p>
+            <div class="suggestions">
+              <button class="suggestion" data-q="Who were the key people mentioned?">Key people</button>
+              <button class="suggestion" data-q="What were the main decisions?">Main decisions</button>
+              <button class="suggestion" data-q="Summarize the key takeaways">Key takeaways</button>
+            </div>
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <div class="chat-input-wrap">
+            <textarea class="chat-input" id="chat-input" rows="1" placeholder="Ask a question about the notes..."></textarea>
+            <button class="chat-send" id="chat-send">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="invalid-link" style="display:none">
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        <h3>Invalid or Expired Link</h3>
+        <p>This share link is no longer active. Please contact the owner for a new link.</p>
+      </div>
+    </div>
+  </div>
+  <div class="toast-container" id="toast-container"></div>
+  <script src="/js/shared.js"></script>
+</body>
+</html>

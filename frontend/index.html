@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConfRAG — Meeting Notes Intelligence</title>
+  <meta name="description" content="Internal meeting and conference notes knowledge base with AI-powered search">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <div><h1>ConfRAG</h1><span>Meeting Intelligence</span></div>
+      </div>
+      
+      <div style="padding: 0 12px 16px;">
+        <label style="font-size:10px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px;display:block">Active Conference</label>
+        <select class="form-select" id="conference-select" style="padding:8px 12px;font-size:12px;width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:6px;color:var(--text);outline:none;">
+          <option value="">Loading...</option>
+        </select>
+        <button class="btn btn-secondary btn-sm" id="new-conf-btn" style="width:100%;margin-top:8px;justify-content:center">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New Conference
+        </button>
+      </div>
+
+      <div class="nav-section">Workspace</div>
+      <div class="nav-items">
+        <button class="nav-item active" data-page="notes" id="nav-notes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Notes <span class="badge" id="notes-count" style="display:none">0</span>
+        </button>
+        <button class="nav-item" data-page="query" id="nav-query">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          Query
+        </button>
+        <button class="nav-item" data-page="people" id="nav-people">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          People <span class="badge" id="people-count" style="display:none">0</span>
+        </button>
+      </div>
+      <div class="nav-section">Access</div>
+      <div class="nav-items">
+        <button class="nav-item" data-page="share" id="nav-share">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Share Links
+        </button>
+      </div>
+    </aside>
+
+    <button class="mobile-toggle" id="mobile-toggle">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- NOTES PAGE -->
+      <div class="page-section active" id="page-notes">
+        <div class="page-header">
+          <h2>Notes</h2>
+          <p>Upload and manage your meeting and conference notes</p>
+        </div>
+        <!-- Upload Card -->
+        <div class="card" style="margin-bottom:20px">
+          <div class="form-group">
+            <label>Title</label>
+            <input type="text" class="form-input" id="note-title" placeholder="e.g. Q4 Planning Meeting — Dec 12">
+          </div>
+          <div class="upload-area" id="upload-area">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <p>Drop a file here or click to upload</p>
+            <div class="formats">Supports TXT, MD, PDF, DOCX</div>
+            <input type="file" id="file-input" accept=".txt,.md,.pdf,.docx">
+          </div>
+          <div id="file-name" style="font-size:12px;color:var(--text-2);margin-top:8px;display:none"></div>
+          <div style="margin-top:4px;font-size:12px;color:var(--text-3);text-align:center;padding:4px 0">or paste content below</div>
+          <div class="form-group" style="margin-top:8px">
+            <label>Content</label>
+            <textarea class="form-textarea" id="note-content" placeholder="Paste your meeting notes or transcript here..."></textarea>
+          </div>
+          <button class="btn btn-primary" id="upload-btn" style="width:100%">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Upload Note
+          </button>
+        </div>
+        <div id="notes-list"></div>
+      </div>
+
+      <!-- QUERY PAGE -->
+      <div class="page-section" id="page-query">
+        <div class="page-header">
+          <h2>Query</h2>
+          <p>Ask questions about your meeting and conference notes</p>
+        </div>
+        <div class="chat-container">
+          <div class="chat-messages" id="chat-messages">
+            <div class="chat-welcome" id="chat-welcome">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <h3>Query your notes</h3>
+              <p>Ask any question about your uploaded meeting and conference notes. The system will search through all your documents to find relevant answers.</p>
+              <div class="suggestions">
+                <button class="suggestion" data-q="Who were the key people mentioned across all meetings?">Key people mentioned</button>
+                <button class="suggestion" data-q="What were the main decisions made?">Main decisions</button>
+                <button class="suggestion" data-q="Summarize the key takeaways from the most recent notes">Key takeaways</button>
+                <button class="suggestion" data-q="What action items or follow-ups were discussed?">Action items</button>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <div class="chat-input-wrap">
+              <textarea class="chat-input" id="chat-input" rows="1" placeholder="Ask a question about your notes..."></textarea>
+              <button class="chat-send" id="chat-send">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PEOPLE PAGE -->
+      <div class="page-section" id="page-people">
+        <div class="page-header">
+          <h2>People</h2>
+          <p>All individuals mentioned across your notes</p>
+        </div>
+        <div id="people-list"></div>
+      </div>
+
+      <!-- SHARE PAGE -->
+      <div class="page-section" id="page-share">
+        <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div><h2>Share Links</h2><p>Create shareable links so others can query your notes</p></div>
+          <button class="btn btn-primary" id="create-share-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Link
+          </button>
+        </div>
+        <div id="share-list"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Share Modal -->
+  <div class="modal-overlay" id="share-modal">
+    <div class="modal">
+      <h3>Create Share Link</h3>
+      <p>Give this link a name to identify who it's for.</p>
+      <div class="form-group">
+        <label>Link Name</label>
+        <input type="text" class="form-input" id="share-name" placeholder="e.g. Team Alpha Access">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="share-cancel">Cancel</button>
+        <button class="btn btn-primary" id="share-confirm">Create Link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conference Modal -->
+  <div class="modal-overlay" id="conf-modal">
+    <div class="modal">
+      <h3>Create Conference Container</h3>
+      <p>Group your notes by conference, meeting series, or project.</p>
+      <div class="form-group">
+        <label>Conference Name</label>
+        <input type="text" class="form-input" id="conf-name" placeholder="e.g. AWS re:Invent 2026">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="conf-cancel">Cancel</button>
+        <button class="btn btn-primary" id="conf-confirm">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>
